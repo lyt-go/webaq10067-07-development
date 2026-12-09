@@ -79,6 +79,14 @@
           <td v-for="column in meta.fields" :key="column">{{ row[column] ?? '-' }}</td>
           <td>{{ row.status }}</td>
           <td class="row-actions">
+            <a
+              v-if="observationLink(row)"
+              class="link observation-link"
+              :data-testid="`report-observation-${row.id}`"
+              :href="observationLink(row)"
+              target="_blank"
+              rel="noopener"
+            >查看生产观察</a>
             <button
               v-for="action in meta.actions"
               :key="action"
@@ -124,13 +132,14 @@
 
     <footer class="page-foot">
       <span>共 {{ total }} 条{{ meta.name }}记录</span>
-      <span v-if="errorMessage" class="error-text">{{ errorMessage }}</span>
+      <span v-if="errorMessage" class="error-text" data-testid="action-error">{{ errorMessage }}</span>
     </footer>
   </section>
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
 
 import {
   createEntry,
@@ -146,14 +155,21 @@ import {
   resetModule as resetModuleService,
 } from '@/api/local-service'
 import type { EntryRow } from '@/data/types'
+import { atlasHref, isAtlasVersionId } from '@/domain/atlas-release'
 
 const props = defineProps<{ moduleKey: string }>()
+const route = useRoute()
 const meta = moduleMeta(props.moduleKey)
 const rows = ref<EntryRow[]>([])
 const total = ref(0)
 const errorMessage = ref('')
-const filters = ref<Record<string, string>>({})
 const filterFields = meta.fields.slice(0, 3)
+// 支持从发布复核清单带字段查询跳转，例如 /chunk?所属捆包=北岭沿线剖面资源包（旧版1.0.0）
+const filters = ref<Record<string, string>>({})
+for (const field of filterFields) {
+  const queryValue = route.query[field]
+  if (typeof queryValue === 'string' && queryValue.trim()) filters.value[field] = queryValue.trim()
+}
 const showCreate = ref(false)
 const creating = ref(false)
 const createValues = ref<Record<string, string>>({})
@@ -279,6 +295,15 @@ async function runAction(action: string, row: EntryRow) {
   }
 }
 
+/** 关联生产图册版本的报告/剖面行：提供“点回对应生产观察”的深链。 */
+function observationLink(row: EntryRow): string | undefined {
+  const custom = row['生产观察链接']
+  if (typeof custom === 'string' && custom.trim().startsWith('/desk.html')) return custom.trim()
+  const versionId = row['atlasVersionId']
+  if (typeof versionId === 'string' && isAtlasVersionId(versionId)) return atlasHref(versionId, 'beipo')
+  return undefined
+}
+
 async function loadCrossModuleData() {
   try {
     const analysis = crossModuleAnalysis()
@@ -366,5 +391,11 @@ onMounted(reload)
 }
 .page-actions button {
   margin-right: 6px;
+}
+.observation-link {
+  text-decoration: underline;
+  font-size: 13px;
+  white-space: nowrap;
+  margin-right: 8px;
 }
 </style>

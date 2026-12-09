@@ -6,18 +6,31 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
     { "id": 2, "status": "待确认", "pending": true, "abnormal": true, "剖面名称": "商品详情页面试剖", "采集时刻": "2025-11-21 14:00:00", "页面URL": "https://example.com/product/123", "登记编号": "PROF-0002", "负责人": "zhangsan", "生效版本": "1.2.1", "附注": "产品图大量加载" },
     { "id": 3, "status": "已确认", "pending": false, "abnormal": false, "剖面名称": "搜索列表页剖面", "采集时刻": "2025-11-22 10:00:00", "页面URL": "https://example.com/search?q=phone", "登记编号": "PROF-0003", "负责人": "lisi", "生效版本": "1.3.0", "附注": "含瀑布流懒加载" },
     { "id": 4, "status": "已确认", "pending": false, "abnormal": false, "剖面名称": "用户中心剖面", "采集时刻": "2025-11-23 08:00:00", "页面URL": "https://example.com/profile", "登记编号": "PROF-0004", "负责人": "lisi", "生效版本": "1.3.0", "附注": "静态页面验证" },
+    { "id": 5, "status": "已确认", "pending": false, "abnormal": false, "剖面名称": "北岭路线图册生产观察（旧版）", "采集时刻": "2025-12-02 10:00:00", "页面URL": "/desk.html?atlas=old", "登记编号": "PROF-ATLAS-OLD", "负责人": "wangwu", "生效版本": "1.0.0", "附注": "旧版图册三段沿线观察：北坡/山脊/东谷", "atlasVersionId": "atlas-old", "生产观察链接": "/desk.html?atlas=old&observation=beipo" },
+    { "id": 6, "status": "已确认", "pending": false, "abnormal": false, "剖面名称": "北岭路线图册生产观察（新版）", "采集时刻": "2025-12-08 16:20:00", "页面URL": "/desk.html?atlas=new", "登记编号": "PROF-ATLAS-NEW", "负责人": "lisi", "生效版本": "2.0.0", "附注": "新版图册三段沿线观察，发布核对通过后生效", "atlasVersionId": "atlas-new", "生产观察链接": "/desk.html?atlas=new&observation=beipo" },
   ],
   "bundle": [
     { "id": 1, "status": "草稿", "pending": true, "abnormal": false, "捆包名称": "vendor-utils", "文件数量": 15, "总体积": "2.5MB", "登记编号": "BUND-0001", "负责人": "zhangsan", "生效版本": "1.2.0", "附注": "公共工具库捆包" },
     { "id": 2, "status": "待确认", "pending": true, "abnormal": true, "捆包名称": "product-detail", "文件数量": 45, "总体积": "8.2MB", "登记编号": "BUND-0002", "负责人": "zhangsan", "生效版本": "1.2.1", "附注": "商品详情页捆包过大" },
     { "id": 3, "status": "已确认", "pending": false, "abnormal": false, "捆包名称": "search-bundle", "文件数量": 22, "总体积": "3.1MB", "登记编号": "BUND-0003", "负责人": "lisi", "生效版本": "1.3.0", "附注": "搜索页捆包已优化" },
     { "id": 4, "status": "已确认", "pending": false, "abnormal": false, "捆包名称": "common-shared", "文件数量": 30, "总体积": "5.0MB", "登记编号": "BUND-0004", "负责人": "wangwu", "生效版本": "1.3.0", "附注": "跨页面共享捆包" },
+    { "id": 5, "status": "已确认", "pending": false, "abnormal": false, "捆包名称": "北岭沿线剖面资源包（旧版1.0.0）", "文件数量": 4, "总体积": "31KB", "登记编号": "BUND-ATLAS-V1", "负责人": "wangwu", "生效版本": "1.0.0", "附注": "旧版生产图册沿线剖面拆包；东谷段分片 CHUN-ATLAS-V1-03 缺失，点击剖面会缺片空白", "资源块编号": "BLK-ATLAS-LINE-V1" },
+    { "id": 6, "status": "已确认", "pending": false, "abnormal": false, "捆包名称": "北岭沿线剖面资源包（新版2.0.0）", "文件数量": 4, "总体积": "33KB", "登记编号": "BUND-ATLAS-V2", "负责人": "lisi", "生效版本": "2.0.0", "附注": "新版生产图册沿线剖面拆包，四个分片齐全且已确认", "资源块编号": "BLK-ATLAS-LINE-V2" },
   ],
   "chunk": [
     { "id": 1, "status": "草稿", "pending": true, "abnormal": false, "分片编号": "CHUN-0001", "所属捆包": "vendor-utils", "分片尺寸": "128KB", "登记编号": "CHUN-0001", "负责人": "zhangsan", "生效版本": "1.2.0", "附注": "lodash子集分片" },
     { "id": 2, "status": "待确认", "pending": true, "abnormal": true, "分片编号": "CHUN-0002", "所属捆包": "product-detail", "分片尺寸": "512KB", "登记编号": "CHUN-0002", "负责人": "zhangsan", "生效版本": "1.2.1", "附注": "图片组件分片体积大" },
     { "id": 3, "status": "已确认", "pending": false, "abnormal": false, "分片编号": "CHUN-0003", "所属捆包": "search-bundle", "分片尺寸": "64KB", "登记编号": "CHUN-0003", "负责人": "lisi", "生效版本": "1.3.0", "附注": "搜索结果分片" },
     { "id": 4, "status": "已确认", "pending": false, "abnormal": false, "分片编号": "CHUN-0004", "所属捆包": "common-shared", "分片尺寸": "200KB", "登记编号": "CHUN-0004", "负责人": "wangwu", "生效版本": "1.3.0", "附注": "公共组件分片" },
+    // 生产图册旧版 1.0.0：契约要求 4 片，CHUN-ATLAS-V1-03（东谷段）故意不在清单中，复现“首开正常、点击沿线剖面空白”。
+    { "id": 5, "status": "已确认", "pending": false, "abnormal": false, "分片编号": "CHUN-ATLAS-V1-01", "所属捆包": "北岭沿线剖面资源包（旧版1.0.0）", "分片尺寸": "8KB", "登记编号": "CHUN-ATLAS-V1-01", "负责人": "wangwu", "生效版本": "1.0.0", "附注": "旧版图册·北坡观察段（116 至 238 米）", "资源块编号": "BLK-ATLAS-LINE-V1" },
+    { "id": 6, "status": "已确认", "pending": false, "abnormal": false, "分片编号": "CHUN-ATLAS-V1-02", "所属捆包": "北岭沿线剖面资源包（旧版1.0.0）", "分片尺寸": "10KB", "登记编号": "CHUN-ATLAS-V1-02", "负责人": "wangwu", "生效版本": "1.0.0", "附注": "旧版图册·山脊观察段（238 至 351 米）", "资源块编号": "BLK-ATLAS-LINE-V1" },
+    { "id": 7, "status": "已确认", "pending": false, "abnormal": false, "分片编号": "CHUN-ATLAS-V1-04", "所属捆包": "北岭沿线剖面资源包（旧版1.0.0）", "分片尺寸": "4KB", "登记编号": "CHUN-ATLAS-V1-04", "负责人": "wangwu", "生效版本": "1.0.0", "附注": "旧版图册·沿线剖面块索引分片", "资源块编号": "BLK-ATLAS-LINE-V1" },
+    // 生产图册新版 2.0.0：四个分片齐全。
+    { "id": 8, "status": "已确认", "pending": false, "abnormal": false, "分片编号": "CHUN-ATLAS-V2-01", "所属捆包": "北岭沿线剖面资源包（新版2.0.0）", "分片尺寸": "9KB", "登记编号": "CHUN-ATLAS-V2-01", "负责人": "lisi", "生效版本": "2.0.0", "附注": "新版图册·北坡观察段（120 至 245 米）", "资源块编号": "BLK-ATLAS-LINE-V2" },
+    { "id": 9, "status": "已确认", "pending": false, "abnormal": false, "分片编号": "CHUN-ATLAS-V2-02", "所属捆包": "北岭沿线剖面资源包（新版2.0.0）", "分片尺寸": "11KB", "登记编号": "CHUN-ATLAS-V2-02", "负责人": "lisi", "生效版本": "2.0.0", "附注": "新版图册·山脊观察段（245 至 360 米）", "资源块编号": "BLK-ATLAS-LINE-V2" },
+    { "id": 10, "status": "已确认", "pending": false, "abnormal": false, "分片编号": "CHUN-ATLAS-V2-03", "所属捆包": "北岭沿线剖面资源包（新版2.0.0）", "分片尺寸": "9KB", "登记编号": "CHUN-ATLAS-V2-03", "负责人": "lisi", "生效版本": "2.0.0", "附注": "新版图册·东谷观察段（360 至 128 米）", "资源块编号": "BLK-ATLAS-LINE-V2" },
+    { "id": 11, "status": "已确认", "pending": false, "abnormal": false, "分片编号": "CHUN-ATLAS-V2-04", "所属捆包": "北岭沿线剖面资源包（新版2.0.0）", "分片尺寸": "4KB", "登记编号": "CHUN-ATLAS-V2-04", "负责人": "lisi", "生效版本": "2.0.0", "附注": "新版图册·沿线剖面块索引分片", "资源块编号": "BLK-ATLAS-LINE-V2" },
   ],
   "waterfall": [
     { "id": 1, "status": "草稿", "pending": true, "abnormal": false, "请求编号": "WATE-0001", "资源路径": "/api/home/config", "耗时毫秒": 350, "登记编号": "WATE-0001", "负责人": "zhangsan", "生效版本": "1.2.0", "附注": "主配置接口" },
@@ -96,12 +109,16 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
     { "id": 2, "status": "待确认", "pending": true, "abnormal": true, "报告标题": "商品详情页性能专项", "覆盖版本": "1.2.1", "生成时刻": "2025-11-25", "登记编号": "REPO-0002", "负责人": "zhangsan", "生效版本": "1.2.1", "附注": "详情页异常分析" },
     { "id": 3, "status": "已确认", "pending": false, "abnormal": false, "报告标题": "搜索功能性能优化报告", "覆盖版本": "1.3.0", "生成时刻": "2025-11-28", "登记编号": "REPO-0003", "负责人": "lisi", "生效版本": "1.3.0", "附注": "搜索优化对比" },
     { "id": 4, "status": "已确认", "pending": false, "abnormal": false, "报告标题": "静态页面性能基线报告", "覆盖版本": "1.3.0", "生成时刻": "2025-12-01", "登记编号": "REPO-0004", "负责人": "wangwu", "生效版本": "1.3.0", "附注": "静态页基线建立" },
+    { "id": 5, "status": "已确认", "pending": false, "abnormal": false, "报告标题": "北岭步道旧版图册沿线观察报告", "覆盖版本": "1.0.0", "生成时刻": "2025-12-02", "登记编号": "REPO-ATLAS-OLD", "负责人": "wangwu", "生效版本": "1.0.0", "附注": "旧版生产观察已归档；回滚后仍可点回旧版图册对应观察", "atlasVersionId": "atlas-old", "生产观察链接": "/desk.html?atlas=old&observation=beipo" },
+    { "id": 6, "status": "待确认", "pending": true, "abnormal": false, "报告标题": "北岭步道新版图册沿线观察报告", "覆盖版本": "2.0.0", "生成时刻": "2025-12-08", "登记编号": "REPO-ATLAS-NEW", "负责人": "lisi", "生效版本": "2.0.0", "附注": "双版本发布中的新版报告；必须通过两个入口与资源块分片完整核对后才能发布为已确认", "atlasVersionId": "atlas-new", "生产观察链接": "/desk.html?atlas=new&observation=beipo" },
   ],
   "baseline": [
     { "id": 1, "status": "草稿", "pending": true, "abnormal": false, "基线版本": "1.2.0", "测量指标": "FCP", "基线数值": "1500", "登记编号": "BASE-0001", "负责人": "zhangsan", "生效版本": "1.2.0", "附注": "FCP基线1500ms" },
     { "id": 2, "status": "待确认", "pending": true, "abnormal": true, "基线版本": "1.2.1", "测量指标": "LCP", "基线数值": "6500", "登记编号": "BASE-0002", "负责人": "zhangsan", "生效版本": "1.2.1", "附注": "LCP过高需优化" },
     { "id": 3, "status": "已确认", "pending": false, "abnormal": false, "基线版本": "1.3.0", "测量指标": "CLS", "基线数值": "0.05", "登记编号": "BASE-0003", "负责人": "lisi", "生效版本": "1.3.0", "附注": "CLS基线合格" },
     { "id": 4, "status": "已确认", "pending": false, "abnormal": false, "基线版本": "1.3.0", "测量指标": "TTI", "基线数值": "3200", "登记编号": "BASE-0004", "负责人": "wangwu", "生效版本": "1.3.0", "附注": "TTI基线可优化空间" },
+    { "id": 5, "status": "已确认", "pending": false, "abnormal": false, "基线版本": "1.0.0", "测量指标": "ATLAS_PROFILE", "基线数值": "北坡116-238/山脊238-351/东谷351-127", "登记编号": "BASE-ATLAS-OLD", "负责人": "wangwu", "生效版本": "1.0.0", "附注": "旧版图册三段沿线观察里程基线" },
+    { "id": 6, "status": "已确认", "pending": false, "abnormal": false, "基线版本": "2.0.0", "测量指标": "ATLAS_PROFILE", "基线数值": "北坡120-245/山脊245-360/东谷360-128", "登记编号": "BASE-ATLAS-NEW", "负责人": "lisi", "生效版本": "2.0.0", "附注": "新版图册三段沿线观察复核里程基线" },
   ],
   "compare": [
     { "id": 1, "status": "草稿", "pending": true, "abnormal": false, "基准剖面": "首页首屏性能剖面", "目标剖面": "商品详情页面试剖", "差异比率": "12.5", "登记编号": "COMP-0001", "负责人": "zhangsan", "生效版本": "1.2.1", "附注": "首页vs详情页" },

@@ -1,3 +1,179 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>现场路线图册</title></head>
-<body><nav><a href="/">返回工作台</a></nav><main><h1>现场路线图册</h1><p>北岭步道 · 三段观察路线</p><button id="open">查看沿线剖面</button><section id="profile" aria-live="polite"></section></main><script type="module" src="./desk.js"></script></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>现场路线图册 · 北岭步道</title>
+  <style>
+    :root {
+      --atlas-green: #173c32;
+      --atlas-green-2: #1f6f54;
+      --atlas-leaf: #dce9cc;
+      --atlas-border: #cfdbd5;
+      --atlas-muted: #50665e;
+      --atlas-danger: #b42318;
+      --atlas-warn-bg: #fdf3ec;
+      --atlas-ok-bg: #eef7f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f2f5f0;
+      color: #192e27;
+      font-family: "PingFang SC", "Microsoft YaHei", "Inter", sans-serif;
+      line-height: 1.65;
+    }
+    .atlas-topnav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      padding: 10px 22px;
+      background: var(--atlas-green);
+      color: #d5e4db;
+      font-size: 13px;
+    }
+    .atlas-topnav a { color: #eaf3e6; text-decoration: none; }
+    .atlas-topnav a:hover { text-decoration: underline; }
+    .atlas-topnav .atlas-topnav-title { font-weight: 700; color: #fff; margin-right: auto; }
+    main { max-width: 960px; margin: 0 auto; padding: 28px 22px 64px; }
+    h1 { font-size: clamp(24px, 4vw, 34px); margin: 0 0 6px; letter-spacing: -0.02em; }
+    .atlas-subtitle { color: var(--atlas-muted); margin: 0 0 18px; }
+    .atlas-version-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--atlas-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      font-size: 13px;
+    }
+    .atlas-version-label { color: var(--atlas-muted); }
+    .atlas-version-link {
+      display: inline-block;
+      padding: 5px 12px;
+      border: 1px solid var(--atlas-border);
+      border-radius: 999px;
+      color: var(--atlas-green-2);
+      text-decoration: none;
+      background: #f7faf5;
+    }
+    .atlas-version-link:hover { background: var(--atlas-leaf); }
+    .atlas-version-link[aria-current="page"] { background: var(--atlas-green); color: #fff; border-color: var(--atlas-green); }
+    .atlas-release-link { margin-left: auto; color: var(--atlas-green-2); font-weight: 600; }
+    #open {
+      min-height: 42px;
+      padding: 8px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--atlas-green-2);
+      border: 1px solid var(--atlas-green-2);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #open:hover:not(:disabled) { background: var(--atlas-green); }
+    #open:disabled { opacity: 0.6; cursor: wait; }
+    #profile { margin-top: 20px; }
+    .atlas-loading {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--atlas-border);
+      border-radius: 10px;
+      padding: 20px;
+      color: var(--atlas-muted);
+    }
+    .atlas-loading-title { margin: 0; font-weight: 700; color: #192e27; }
+    .atlas-loading-detail { margin: 2px 0 0; font-size: 13px; }
+    .atlas-spinner {
+      width: 26px; height: 26px; flex: 0 0 26px;
+      border: 3px solid #cfe0d4;
+      border-top-color: var(--atlas-green-2);
+      border-radius: 50%;
+      animation: atlas-spin 0.8s linear infinite;
+    }
+    @keyframes atlas-spin { to { transform: rotate(360deg); } }
+    .atlas-panel {
+      background: #fff;
+      border: 1px solid var(--atlas-border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      box-shadow: 0 10px 30px rgb(23 60 50 / 8%);
+    }
+    .atlas-missing { border-color: #e4b7ad; background: var(--atlas-warn-bg); }
+    .atlas-missing h3, .atlas-error h3 { margin: 0 0 8px; color: var(--atlas-danger); font-size: 18px; }
+    .atlas-error { border-color: #e4b7ad; background: #fdf3f2; }
+    .atlas-panel-desc { margin: 0 0 10px; font-size: 14px; }
+    .missing-chunk-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+    .missing-chunk-item {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline;
+      background: #fff; border: 1px dashed #d99a8c; border-radius: 8px; padding: 8px 12px; font-size: 13px;
+    }
+    .missing-chunk-item code {
+      background: #fbe9e6; color: #8a1c12; border-radius: 5px; padding: 1px 7px; font-size: 12px;
+    }
+    .missing-chunk-label { font-weight: 700; }
+    .missing-chunk-reason { color: var(--atlas-danger); }
+    .atlas-action-hint { font-size: 13px; color: #7a4a22; background: #fff7ec; border: 1px solid #ecd9bd; border-radius: 8px; padding: 9px 12px; margin: 0 0 12px; }
+    .atlas-pin-line { margin: 0; font-size: 12.5px; color: var(--atlas-muted); }
+    .atlas-pin-badge {
+      display: inline-block;
+      margin: 0 0 14px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--atlas-leaf);
+      color: #163e32;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .profile-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .profile-segment {
+      position: relative;
+      padding: 14px 16px 14px 18px;
+      border: 1px solid var(--atlas-border);
+      border-left: 5px solid var(--atlas-green-2);
+      border-radius: 8px;
+      background: #f7faf5;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .profile-segment.is-target {
+      border-color: #ab6e29;
+      border-left-color: #ab6e29;
+      background: #fff8ec;
+      box-shadow: 0 0 0 3px rgb(171 110 41 / 18%);
+    }
+    .atlas-profile-foot { margin: 14px 0 0; font-size: 12.5px; color: var(--atlas-muted); }
+    :focus-visible { outline: 3px solid #ab6e29; outline-offset: 3px; }
+    @media (max-width: 640px) {
+      main { padding: 20px 14px 48px; }
+      .atlas-release-link { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="atlas-topnav">
+    <span class="atlas-topnav-title">性能剖析分析台 · 生产图册</span>
+    <a href="/">返回工作台</a>
+    <a href="/release">生产发布复核清单</a>
+  </nav>
+  <main>
+    <h1>现场路线图册</h1>
+    <p class="atlas-subtitle">北岭步道 · 三段观察路线（生产资产，按图册版本核对资源）</p>
+    <div class="atlas-version-bar" data-testid="atlas-version-bar">
+      <span class="atlas-version-label">图册版本：</span>
+      <a class="atlas-version-link" data-testid="atlas-switch-old" href="./desk.html?atlas=old">旧版图册 1.0.0</a>
+      <a class="atlas-version-link" data-testid="atlas-switch-new" href="./desk.html?atlas=new">新版图册 2.0.0</a>
+      <a class="atlas-release-link" data-testid="atlas-goto-release" href="/release">查看发布状态与资产复核清单 →</a>
+    </div>
+    <button id="open" type="button">查看沿线剖面</button>
+    <section id="profile" aria-live="polite" data-testid="atlas-profile-section"></section>
+  </main>
+  <script type="module" src="./desk.js"></script>
+</body>
+</html>

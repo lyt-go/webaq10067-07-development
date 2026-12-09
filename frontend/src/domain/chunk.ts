@@ -14,8 +14,8 @@ export function validate(values: Record<string, string>): string[] {
   const missing = REQUIRED_FIELDS.filter((field) => !values[field]?.trim())
   const warnings: string[] = []
   const chunkId = (values['分片编号'] || '').trim()
-  if (chunkId && !/^CHUN-\d{4}$/.test(chunkId)) {
-    warnings.push('分片编号格式应为CHUN-XXXX')
+  if (chunkId && !/^CHUN-(\d{4}|ATLAS-V[12]-\d{2})$/.test(chunkId)) {
+    warnings.push('分片编号格式应为CHUN-XXXX（生产图册分片可为CHUN-ATLAS-Vx-XX）')
   }
   const size = (values['分片尺寸'] || '').trim()
   if (size && !/(\d+)\s*(KB|MB|bytes?)/i.test(size)) {

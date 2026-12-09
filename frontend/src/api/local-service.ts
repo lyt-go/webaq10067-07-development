@@ -2,6 +2,8 @@ import { MODULE_BY_KEY } from '@/data/modules'
 import { allRows, listRows, resetRows, saveRows } from '@/data/local-store'
 import type { ActionResult, EntryRow, ModuleMeta, OverviewResult, PageResult } from '@/data/types'
 import { domainFor } from '@/domain'
+import { ATLAS_VERSIONS, evaluatePublishGate, isAtlasVersionId, type PublishGate } from '@/domain/atlas-release'
+import { syncAtlasReportPublished } from '@/atlas/release-service'
 
 const NEGATIVE_ACTIONS = ['撤回', '撤销', '作废', '拒绝', '驳回', '停用', '忽略', '下线', '回滚']
 
@@ -60,6 +62,24 @@ export function runAction(key: string, id: number, action: string): ActionResult
   const rows = listRows(key)
   const index = rows.findIndex((row) => Number(row.id) === id)
   if (index < 0) return { ok: false, message: `没有找到编号为 ${id} 的${meta.entity}` }
+
+  // 生产资产闸门：关联图册版本的性能报告执行「发布报告」时，必须从拆包分片清单
+  // 完成两个入口与点击引用资源块的完整核对；只过首页、剖面缺片一律拦截。
+  let atlasGate: PublishGate | null = null
+  if (key === 'report' && action === '发布报告') {
+    const atlasVersionId = rows[index]['atlasVersionId']
+    if (typeof atlasVersionId === 'string' && isAtlasVersionId(atlasVersionId)) {
+      const gate = evaluatePublishGate(ATLAS_VERSIONS[atlasVersionId])
+      if (!gate.ok) {
+        return {
+          ok: false,
+          message: `完整访问核对未通过，${meta.entity}不能发布为「已确认」：${gate.summary}`,
+        }
+      }
+      atlasGate = gate
+    }
+  }
+
   const hold = meta.hold
   if (hold && action === hold.action) {
     const link = rows[index][hold.match_field]
@@ -84,6 +104,13 @@ export function runAction(key: string, id: number, action: string): ActionResult
   }
   if (key === 'bundle' && action === '确认捆包') {
     syncChunksOnBundleConfirm(updated)
+  }
+  // 生产图册报告在报告模块直接发布且通过完整核对时，同步发布单状态/生效版本/复核清单。
+  if (key === 'report' && action === '发布报告' && atlasGate) {
+    const atlasVersionId = updated['atlasVersionId']
+    if (typeof atlasVersionId === 'string' && isAtlasVersionId(atlasVersionId)) {
+      syncAtlasReportPublished(updated, atlasGate)
+    }
   }
 
   return { ok: true, message: `${meta.entity}已${action}，当前状态「${target}」` }
